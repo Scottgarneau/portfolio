@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-// Sample project data - replace with your actual projects
 const projects = [
   {
     id: 1,
-    title: "Haptic Glove",
-    category: "Electrical",
+    title: "Haptic Glove & Flight Simulator",
+    category: "Electrical & Software",
+    preview: "A Bluetooth pressure-sensing glove that provides real-time controls for a physics-based flight simulator.",
     description:
-      "Designed and implemented a custom PCB-based haptic input system that converts pressure sensor readings into normalized real-time control signals. Sensor outputs were conditioned, linearized, and mapped to a 0–1 range before being transmitted via Bluetooth, enabling intuitive control of external systems such as robotics, simulators, and assistive devices.\n\nA second iteration of the glove (3rd photo) reduced the size of the PCB and improved the comfort and durability of the glove, while maintaining the same core functionality and performance.",
+      "A wearable hardware-software system that translates analog finger-pressure readings from a custom PCB glove into normalized wireless flight controls over Bluetooth.\n\nThe companion flight simulator models thrust, drag, gravity, mass, and air density alongside automated safety systems for controlled landing, stall recovery, and return-to-origin. Subsequent hardware revisions miniaturized the glove PCB for comfort, while software updates introduced a first-person cockpit view.",
     skills: [
       "ESP32",
       "PCB Design",
@@ -20,16 +20,6 @@ const projects = [
       "Bluetooth",
       "Embedded C++",
       "Signal Linearization",
-    ],
-    images: ["/hapticGlove1.jpeg", "/hapticGlove2.jpeg", "/hapticGlove3.png", "/hapticGlove4.png"],
-  },
-  {
-    id: 2,
-    title: "Flight Simulator",
-    category: "Software",
-    description:
-      "Developed a physics-based flight simulator that uses real-time Bluetooth input from a custom haptic glove as control signals. Implemented a configurable Newtonian physics engine modeling thrust, drag, gravity, mass, and air density, with safety systems for controlled landing, crash prevention, and autonomous return-to-origin functionality.\n\nThe latest versionof the simulator (5th photo) features a 1st person cockpit view.",
-    skills: [
       "JavaScript",
       "HTML/CSS",
       "3D Graphics",
@@ -37,16 +27,57 @@ const projects = [
       "Kinematics",
       "UI/UX Design",
       "Real-Time Systems",
-      "Bluetooth Integration",
     ],
-    images: ["/flightSimulator1.png", "/flightSimulator2.png", "/flightSimulator3.png", "/flightSimulator4.png", "/flightSimulator5.png"],
+    images: ["/hapticGlove1.jpeg", "/flightSimulator1.png", "/hapticGlove2.jpeg", "/flightSimulator2.png", "/hapticGlove3.png", "/hapticGlove4.png", "/flightSimulator3.png", "/flightSimulator4.png", "/flightSimulator5.png"],
+  },
+  {
+    id: 7,
+    title: "UniBot - Self-Balancing Robot",
+    category: "Electrical & Software",
+    preview: "A custom power distribution & real-time control board for a single-wheeled, self-balancing robot.",
+    description:
+      "A custom 4-layer power distribution and flight-style control PCB engineered to stabilize a one-wheeled self-balancing robot. The board manages 48V battery power conditioning and protection for three ODrive motor controllers while stepping down regulated 3.3V logic rails.\n\nAn STM32H723 microcontroller processes dual SPI IMU data for closed-loop stabilization, communicating with the motor drives over a galvanically isolated CAN bus and receiving remote commands via an integrated ESP32 BLE interface.",
+    skills: [
+      "STM32H7",
+      "ESP32",
+      "C",
+      "CAN Bus",
+      "Power Electronics",
+      "PCB Design",
+      "KiCad",
+      "Control Systems",
+      "IMUs",
+      "Robotics",
+    ],
+    images: ["/UniBotAssembly.png", "/UniBotSchematic.png", "/UniBotPCBFront.png", "/UniBotPCBBack.png"],
+  },
+  {
+    id: 8,
+    title: "Solon Wireless Sensor",
+    category: "Electrical & Software",
+    preview: "An autonomous, solar-powered LoRa environmental sensor node optimized with on-device reinforcement learning.",
+    description:
+      "A self-powered wireless IoT environmental sensor built on a custom 4-layer PCB combining an STM32L432KC MCU, TI BQ25570 MPPT solar energy harvester, SHT40 sensor, and SX1262 sub-GHz LoRa transceiver.\n\nUltra-low quiescent power domains manage LiPo/supercapacitor energy storage, while bare-metal C firmware runs deep-sleep scheduling and an on-device tabular Q-learning policy—trained on empirical solar and link-budget models—to minimize energy consumption and optimize Age of Information (AoI).",
+    skills: [
+      "STM32L4",
+      "C",
+      "LoRa",
+      "Energy Harvesting",
+      "PCB Design",
+      "KiCad",
+      "Embedded Systems",
+      "Reinforcement Learning",
+      "Low-Power Design",
+    ],
+    images: ["/SolonSchematic.png", "/SolonPCBFront.png", "/SolonPCBBack.png"],
   },
   {
     id: 3,
     title: "Magic Wand",
     category: "Electrical & Software",
+    preview: "An IMU-equipped wand which uses sensor fusion to recognize motion gestures and trigger interactive outputs.",
     description:
-      "Engineered a custom embedded system integrating an IMU, microcontroller, and power system on a compact PCB to detect and classify motion gestures. Applied sensor fusion using Kalman filtering and quaternion-based orientation tracking to isolate linear acceleration independent of orientation, enabling reliable gesture recognition and real-time interactive outputs such as LED control.\n\nAn outer casing was designed in OnShape.",
+      "A compact, battery-powered embedded motion controller housed in a custom Onshape-designed enclosure. An onboard IMU and microcontroller track 3D movement using Kalman filtering and quaternion-based sensor fusion.\n\nIsolating linear acceleration from gravitational orientation enables reliable gesture classification and low-latency. The wand also includes LoRa transmission for remote actuation and IR signaling for local device control.",
     skills: [
       "Arduino",
       "Embedded Systems",
@@ -60,14 +91,23 @@ const projects = [
       "C++",
       "Python",
     ],
-    images: ["/magicWand1.jpeg", "/magicWand2.png", "/magicWand3.PNG", "/magicWand4.png"],
+    images: [
+      "/magicWand1.jpeg",
+      "/magicWand2.png",
+      "/magicWand3.PNG",
+      "/magicWand4.png",
+      "/MagicWandPCBFront.png",
+      "/MagicWandPCBBack.png",
+      "/MagicWandSchematic.png",
+    ],
   },
   {
     id: 4,
     title: "Sea Glider",
     category: "Electrical & Software",
+    preview: "An autonomous marine system combining fault-tolerant power switching, embedded actuation, and telemetry.",
     description:
-      "Work for the University of Victoria Environmental Engineering Club (UVEEC) \n\nContributed to the development of an autonomous marine system as part of UVEEC by designing a fault-tolerant power switching system for uninterrupted operation. Implemented embedded control for onboard actuation systems and conducted antenna propagation simulations to optimize telemetry communication in marine environments.",
+      "Developed with the University of Victoria Environmental Engineering Club (UVEEC), this autonomous underwater glider integrates fault-tolerant power switching to maintain uninterrupted operation during long-duration missions.\n\nEmbedded STM32 firmware coordinates buoyancy and attitude actuation, supported by antenna propagation simulations tailored for reliable surface telemetry in marine environments.",
     skills: [
       "RTOS",
       "MicroROS",
@@ -85,8 +125,9 @@ const projects = [
     id: 5,
     title: "Localized AI Assistant",
     category: "Software",
+    preview: "A GPU-accelerated local assistant that delivers interactive AI without relying on an internet connection.",
     description:
-      "Built a fully local AI assistant by deploying optimized large language models on GPU hardware using CUDA acceleration. Developed a custom frontend interface for real-time interaction without internet dependency, including dynamic UI behavior triggered by model outputs and system states.\n\nFuture iterations would focus on optimizing the selection of models for each user's computer's GPU capabilities.",
+      "An offline-capable AI assistant focused on compacting and accelerating a capable GPT-style model to run on an ordinary computer's GPU. Quantized models run locally via CUDA, while a custom frontend streams real-time responses and triggers dynamic UI states from model outputs.\n\nDesigned with modular hardware profiling to match model footprint and inference speed to available local GPU resources.",
     skills: [
       "Python",
       "CUDA",
@@ -103,8 +144,9 @@ const projects = [
     id: 6,
     title: "5th Dimension Simulation",
     category: "Software",
+    preview: "An interactive simulation framework exploring how 3D states evolve across higher-dimensional axes.",
     description:
-      "*Work in Progress* \nDeveloping a simulation framework to visualize higher-dimensional systems by representing 3D states across additional axes such as time and alternate state spaces. Focuses on modeling continuity across dimensions and enabling intuitive exploration of complex spatiotemporal relationships through interactive visualization.",
+      "*Work in Progress*\nA visualization and mathematical modeling engine that projects 3D spatial states across additional axes such as time and parameterized state spaces, illustrating continuity and transformations across complex spatiotemporal systems.",
     skills: [
       "Python",
       "Data Visualization",
@@ -118,10 +160,15 @@ const projects = [
   },
 ];
 
+const visibleProjects = [7, 8, 1, 3, 5, 4]
+  .map((id) => projects.find((project) => project.id === id))
+  .filter((project) => project !== undefined);
+
 type Project = {
   id: number;
   title: string;
   category: string;
+  preview: string;
   description: string;
   skills: string[];
   images: string[];
@@ -131,34 +178,31 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
   return (
     <button
       onClick={onClick}
-      className="group relative flex flex-col overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-left transition-all duration-300 hover:shadow-xl hover:shadow-zinc-200/50 dark:hover:shadow-zinc-800/50 hover:-translate-y-1"
+      className="group relative flex min-h-64 flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-800/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
     >
       {/* Content */}
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center gap-3 mb-3">
-          <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h3 className="text-lg font-semibold text-zinc-950 transition-colors group-hover:text-emerald-800">
             {project.title}
           </h3>
-          <span className="rounded-full bg-zinc-200 dark:bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-            {project.category}
-          </span>
         </div>
-        <p className="mt-2 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400 whitespace-pre-line">
-          {project.description}
+        <p className="line-clamp-3 text-sm leading-6 text-zinc-600">
+          {project.preview}
         </p>
 
         {/* Skills */}
-        <div className="mt-auto flex flex-wrap gap-2 pt-4">
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
           {project.skills.slice(0, 4).map((skill) => (
             <span
               key={skill}
-              className="rounded-full bg-zinc-200 dark:bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-300"
+              className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700"
             >
               {skill}
             </span>
           ))}
           {project.skills.length > 4 && (
-            <span className="rounded-full bg-zinc-200 dark:bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-500">
               +{project.skills.length - 4}
             </span>
           )}
@@ -168,7 +212,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
   );
 }
 
-function ProjectModal({ project, onClose, projects, currentIndex }: { project: Project; onClose: () => void; projects: Project[]; currentIndex: number }) {
+function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProject }: { project: Project; onClose: () => void; projects: Project[]; currentIndex: number; onNavigateProject: (index: number) => void }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -179,21 +223,19 @@ function ProjectModal({ project, onClose, projects, currentIndex }: { project: P
   
   // Determine how many images to show in the grid
   const imageCount = allImages.length;
-  const showCount = imageCount >= 4 ? 4 : (imageCount >= 2 ? 2 : imageCount);
+  const showCount = Math.min(imageCount, 4);
   const gridImages = allImages.slice(0, showCount);
 
   const goToPrevProject = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     const prevIndex = (currentIndex - 1 + projects.length) % projects.length;
-    const event = new CustomEvent('navigateProject', { detail: prevIndex });
-    window.dispatchEvent(event);
+    onNavigateProject(prevIndex);
   };
 
   const goToNextProject = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     const nextIndex = (currentIndex + 1) % projects.length;
-    const event = new CustomEvent('navigateProject', { detail: nextIndex });
-    window.dispatchEvent(event);
+    onNavigateProject(nextIndex);
   };
 
   const handleProjectTouchStart = (e: React.TouchEvent) => {
@@ -360,6 +402,23 @@ function ProjectModal({ project, onClose, projects, currentIndex }: { project: P
                 </div>
               ))}
             </div>
+          ) : showCount === 3 ? (
+            <div className="grid grid-cols-3 gap-2 p-2 w-full aspect-[16/7]">
+              {gridImages.map((img, index) => (
+                <div
+                  key={index}
+                  onClick={() => openLightbox(index)}
+                  className="relative overflow-hidden rounded-lg bg-zinc-100 cursor-pointer hover:opacity-90"
+                >
+                  <Image
+                    src={img}
+                    alt={`${project.title} ${index + 1}`}
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+              ))}
+            </div>
           ) : (
             <div className="grid grid-cols-2 gap-2 p-2 aspect-[16/9] w-full">
               {gridImages.map((img, index) => (
@@ -478,53 +537,38 @@ function ProjectModal({ project, onClose, projects, currentIndex }: { project: P
 export default function Home() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  useEffect(() => {
-    const handleNavigate = (e: CustomEvent) => {
-      setSelectedProject(projects[e.detail]);
-    };
-    window.addEventListener('navigateProject', handleNavigate as EventListener);
-    return () => window.removeEventListener('navigateProject', handleNavigate as EventListener);
-  }, []);
-
   return (
-    <div className="min-h-screen relative overflow-x-hidden">
-      {/* Background Image */}
-      <div className="fixed inset-0 z-0 -z-10">
-        <Image
-          src="/background.jpeg"
-          alt="Background"
-          fill
-          className="object-cover"
-          priority
-        />
-      </div>
+      <div className="min-h-screen relative overflow-x-hidden bg-[#f2f5f4] text-zinc-900">
 
       {/* Hero Section */}
-      <section className="relative z-10 overflow-hidden px-6 pt-24 pb-4 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-6xl font-bold tracking-tight text-black font-[family-name:var(--font-lato)] sm:text-7xl lg:text-8xl">
-  Scott Garneau
-</h1>
-<p className="mt-8 text-3xl sm:text-4xl font-medium text-zinc-900">
-  Electrical & Software Engineering Projects
-</p>
+      <section className="px-6 pt-16 pb-12 lg:px-8 lg:pt-20">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-emerald-800">
+            Engineering portfolio
+          </p>
+          <h1 className="font-[family-name:var(--font-lato)] text-4xl font-bold text-zinc-950 sm:text-5xl lg:text-5xl">
+            Scott Garneau
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-zinc-600 sm:text-xl">
+            Electrical and Software Engineering Projects
+          </p>
         </div>
       </section>
 
       {/* Projects Grid */}
-      <section className="px-6 pb-12 lg:px-8">
+      <section className="px-6 pb-16 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-12 flex items-center justify-between">
-            <h2 className="text-2xl font-semibold text-black">
+          <div className="mb-6 flex items-end justify-between border-b border-zinc-300 pb-4">
+            <h2 className="text-2xl font-semibold text-zinc-950">
               Projects
             </h2>
-            <span className="text-sm text-zinc-500 dark:text-zinc-400">
-              {projects.length} projects
+            <span className="text-sm text-zinc-500">
+              {visibleProjects.length} projects
             </span>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleProjects.map((project) => (
               <ProjectCard
                 key={project.id}
                 project={project}
@@ -536,8 +580,8 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-8 lg:px-8">
-        <div className="mx-auto max-w-7xl text-center text-sm text-zinc-500 dark:text-zinc-400">
+      <footer className="border-t border-zinc-300 px-6 py-7 lg:px-8">
+        <div className="mx-auto max-w-7xl text-sm text-zinc-500">
           <p>© 2026 Scott. All rights reserved.</p>
         </div>
       </footer>
@@ -546,8 +590,9 @@ export default function Home() {
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
-          projects={projects}
-          currentIndex={projects.findIndex(p => p.id === selectedProject.id)}
+          projects={visibleProjects}
+          currentIndex={visibleProjects.findIndex(p => p.id === selectedProject.id)}
+          onNavigateProject={(index) => setSelectedProject(visibleProjects[index])}
           onClose={() => setSelectedProject(null)}
         />
       )}
