@@ -163,10 +163,10 @@ const projects = [
     id: 9,
     title: "Pedal",
     category: "Electrical & Software",
-    preview: "A custom pedal electronics project documented through its schematic, PCB layouts, wiring, and assembled implementation.",
+    preview: "An ultra-compact, directly programmable digital guitar pedal with four presets containing three effects each.",
     description:
-      "A custom pedal electronics project integrating a purpose-built PCB, wiring, and control hardware. The design is documented through its circuit schematic, front- and back-side PCB layouts, and wiring implementation.",
-    skills: ["PCB Design", "Circuit Design", "Schematic Capture", "Embedded Electronics", "Wiring"],
+      "A custom ultra-compact digital guitar pedal designed for direct programmability and compact hardware integration. The system provides four presets, with each preset configurable with three effects.",
+    skills: ["DSP", "PCB Design", "Circuit Design", "Schematic Capture", "Embedded Electronics", "Wiring"],
     images: ["/PedalSchematic.png", "/PedalPCBFront.png", "/PedalPCBBack.png", "/PedalWires.png"],
   },
 ];
