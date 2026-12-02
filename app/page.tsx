@@ -49,7 +49,7 @@ const projects = [
       "IMUs",
       "Robotics",
     ],
-    images: ["/UniBotAssembly.png", "/UniBotSchematic.png", "/UniBotPCBFront.png", "/UniBotPCBBack.png"],
+    images: ["/UniBotAssembly.png", "/UniBotSchematic.png", "/UniBotPCBFront.png", "/UniBotPCBBack.png", "/UniBotWires.png"],
   },
   {
     id: 8,
@@ -69,7 +69,7 @@ const projects = [
       "Reinforcement Learning",
       "Low-Power Design",
     ],
-    images: ["/SolonSchematic.png", "/SolonPCBFront.png", "/SolonPCBBack.png"],
+    images: ["/SolonSchematic.png", "/SolonPCBFront.png", "/SolonPCBBack.png", "/SolonWires.png"],
   },
   {
     id: 3,
@@ -99,6 +99,7 @@ const projects = [
       "/MagicWandPCBFront.png",
       "/MagicWandPCBBack.png",
       "/MagicWandSchematic.png",
+      "/MagicWandWires.png",
     ],
   },
   {
@@ -158,9 +159,19 @@ const projects = [
     ],
     images: ["/5DSimulator1.png", "/5DSimulator2.png"],
   },
+  {
+    id: 9,
+    title: "Pedal",
+    category: "Electrical & Software",
+    preview: "An ultra-compact, directly programmable digital guitar pedal with four presets containing three effects each.",
+    description:
+      "A custom ultra-compact digital guitar pedal designed for direct programmability and compact hardware integration. The system provides four presets, with each preset configurable with three effects.",
+    skills: ["DSP", "PCB Design", "Circuit Design", "Schematic Capture", "Embedded Electronics", "Wiring"],
+    images: ["/PedalSchematic.png", "/PedalPCBFront.png", "/PedalPCBBack.png", "/PedalWires.png"],
+  },
 ];
 
-const visibleProjects = [7, 8, 1, 3, 5, 4]
+const visibleProjects = [7, 8, 1, 3, 9, 5, 4]
   .map((id) => projects.find((project) => project.id === id))
   .filter((project) => project !== undefined);
 
