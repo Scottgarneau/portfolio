@@ -123,6 +123,16 @@ const projects = [
     images: ["/seaGlider1.png", "/seaGlider2.png", "/seaGlider3.png", "/seaGlider4.png"],
   },
   {
+    id: 10,
+    title: "3D Clinostat",
+    category: "Electrical & Mechanical Engineering",
+    preview: "A low-cost, incubator-sized clinostat designed to keep cell cultures rotating through all orientations for microgravity research.",
+    description:
+      "My ECE 499 capstone project at the University of Victoria was the design and construction of a 3D clinostat for laboratory use. By continuously rotating cell cultures through different orientations, a clinostat prevents them from adapting to gravity in any one direction and provides a ground-based way to simulate microgravity.\n\nThe design was sized to fit inside a UVic lab incubator and focused on keeping the system low-cost compared with other clinostat designs.",
+    skills: ["Mechanical Design", "CAD", "Circuit Design", "Embedded Systems", "Motor Control", "Lab Equipment", "Microgravity Research"],
+    images: ["/clinostatAssembly1.png", "/clinostatCAD.png", "/clinostatElectrical.png", "/clinostatGraph1.png", "/clinostatGraph2.png", "/clinostatSchematic.png"],
+  },
+  {
     id: 5,
     title: "Localized AI Assistant",
     category: "Software",
@@ -161,7 +171,7 @@ const projects = [
   },
   {
     id: 9,
-    title: "Pedal",
+    title: "Customizable Guitar Pedal",
     category: "Electrical & Software",
     preview: "An ultra-compact, directly programmable digital guitar pedal with four presets containing three effects each.",
     description:
@@ -171,7 +181,7 @@ const projects = [
   },
 ];
 
-const visibleProjects = [7, 8, 1, 3, 9, 5, 4]
+const visibleProjects = [7, 8, 1, 10, 9, 3, 5, 4]
   .map((id) => projects.find((project) => project.id === id))
   .filter((project) => project !== undefined);
 
@@ -228,15 +238,6 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
   const touchStartX = useRef<number | null>(null);
 
   const allImages = project.images || [];
-  const placeholderCount = Math.max(0, 4 - allImages.length);
-  const displayImages = [...allImages, ...Array(placeholderCount).fill(null)];
-  const validImages = displayImages.filter((img): img is string => img !== null);
-  
-  // Determine how many images to show in the grid
-  const imageCount = allImages.length;
-  const showCount = Math.min(imageCount, 4);
-  const gridImages = allImages.slice(0, showCount);
-
   const goToPrevProject = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     const prevIndex = (currentIndex - 1 + projects.length) % projects.length;
@@ -269,7 +270,7 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
   };
 
   const openLightbox = (index: number) => {
-    if (displayImages[index]) {
+    if (allImages[index]) {
       setLightboxIndex(index);
     }
   };
@@ -349,7 +350,8 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
         {/* Previous Project Button */}
         <button
           onClick={goToPrevProject}
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 hidden md:flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+          aria-label="Previous project"
+          className="absolute left-2 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 shadow-sm transition-colors hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-800 md:flex"
         >
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -359,7 +361,8 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
         {/* Next Project Button */}
         <button
           onClick={goToNextProject}
-          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 hidden md:flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+          aria-label="Next project"
+          className="absolute right-2 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 shadow-sm transition-colors hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-800 md:flex"
         >
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -368,111 +371,68 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
 
         {/* Modal */}
         <div
-          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl"
+          className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-zinc-200 bg-white shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+            aria-label="Close project details"
+            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 shadow-sm transition-colors hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-800"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
 
-          {/* Image Grid */}
-          {showCount === 1 ? (
-            <div className="p-2 w-full aspect-video">
-              <div
-                onClick={() => openLightbox(0)}
-                className="relative w-full h-full overflow-hidden rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-800 dark:to-zinc-900 cursor-pointer hover:opacity-90"
+          {/* Image Gallery */}
+          <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3">
+            {allImages.map((img, index) => (
+              <button
+                key={img}
+                type="button"
+                onClick={() => openLightbox(index)}
+                aria-label={`View ${project.title} image ${index + 1}`}
+                className="relative aspect-video overflow-hidden rounded-md border border-zinc-200 bg-zinc-100 transition hover:border-emerald-800/40 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-emerald-800"
               >
                 <Image
-                  src={gridImages[0]}
-                  alt={`${project.title} 1`}
+                  src={img}
+                  alt={`${project.title} ${index + 1}`}
                   fill
-                  className="object-cover"
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                  className="object-contain"
                 />
-              </div>
-            </div>
-          ) : showCount === 2 ? (
-            <div className="grid grid-cols-2 gap-2 p-2 w-full aspect-video">
-              {gridImages.map((img, index) => (
-                <div
-                  key={index}
-                  onClick={() => openLightbox(index)}
-                  className="relative overflow-hidden rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-800 dark:to-zinc-900 cursor-pointer hover:opacity-90"
-                >
-                  <Image
-                    src={img}
-                    alt={`${project.title} ${index + 1}`}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          ) : showCount === 3 ? (
-            <div className="grid grid-cols-3 gap-2 p-2 w-full aspect-[16/7]">
-              {gridImages.map((img, index) => (
-                <div
-                  key={index}
-                  onClick={() => openLightbox(index)}
-                  className="relative overflow-hidden rounded-lg bg-zinc-100 cursor-pointer hover:opacity-90"
-                >
-                  <Image
-                    src={img}
-                    alt={`${project.title} ${index + 1}`}
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-2 p-2 aspect-[16/9] w-full">
-              {gridImages.map((img, index) => (
-                <div
-                  key={index}
-                  onClick={() => openLightbox(index)}
-                  className="relative overflow-hidden rounded-lg bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-zinc-800 dark:to-zinc-900 cursor-pointer hover:opacity-90"
-                >
-                  <Image
-                    src={img}
-                    alt={`${project.title} ${index + 1}`}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
+              </button>
+            ))}
+          </div>
 
           {/* Content */}
-          <div className="p-8">
-            <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+          <div className="border-t border-zinc-200 p-6 sm:p-8">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.12em] text-emerald-800">
+              {project.category}
+            </p>
+            <h2 className="text-2xl font-bold text-zinc-950">
               {project.title}
             </h2>
 
             <div className="mt-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-500">
                 Description
               </h3>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+              <p className="mt-2 leading-relaxed whitespace-pre-line text-zinc-600">
                 {project.description}
               </p>
             </div>
 
           <div className="mt-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-500">
               Skills & Technologies
             </h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full bg-blue-100 dark:bg-blue-900/30 px-3 py-1.5 text-sm font-medium text-blue-700 dark:text-blue-300"
+                  className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700"
                 >
                   {skill}
                 </span>
@@ -494,7 +454,8 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
         {/* Close button */}
         <button
           onClick={closeLightbox}
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-800/50 text-white hover:bg-zinc-700 transition-colors"
+          aria-label="Close image"
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-900/70 text-white transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-white"
         >
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -505,7 +466,8 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
         {allImages.length > 1 && (
           <button
             onClick={goToPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800/50 text-white hover:bg-zinc-700 transition-colors"
+            aria-label="Previous image"
+            className="absolute left-4 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-lg bg-zinc-900/70 text-white transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-white"
           >
             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -519,6 +481,7 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
             src={allImages[lightboxIndex]!}
             alt={`${project.title} ${lightboxIndex + 1}`}
             fill
+            sizes="90vw"
             className="object-contain"
           />
         </div>
@@ -527,7 +490,8 @@ function ProjectModal({ project, onClose, projects, currentIndex, onNavigateProj
         {allImages.length > 1 && (
           <button
             onClick={goToNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800/50 text-white hover:bg-zinc-700 transition-colors"
+            aria-label="Next image"
+            className="absolute right-4 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-lg bg-zinc-900/70 text-white transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-white"
           >
             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
